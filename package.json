@@ -6,7 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "npm-run-all copy-deps compile-js minify-js",
+    "build": "node init && npm-run-all copy-deps compile-js minify-js",
     "compile-js": "node select2.build.js",
     "minify-js": "npm-run-all minify-autocomplete minify-select2",
     "minify-autocomplete": "uglifyjs src/dal/static/autocomplete_light/autocomplete_light.js -c -o src/dal/static/autocomplete_light/autocomplete_light.min.js -m reserved=['$','yl','django','jQuery','jquery','select2'] --source-map",
